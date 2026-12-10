@@ -24,6 +24,30 @@
           "value": "这条递推以宽度 3 至 22 的二十个计数为初值，确定宽度 23 及以后每一项的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "There are no bonds at width one. At width twenty-three the right side includes widths twenty-two down to three, all in the source count domain.",
+        "correspondence": {
+          "conclusion": "For each width t plus twenty-three with t natural, the integer count equals the twenty-term signed combination of counts at the preceding twenty widths.",
+          "correspondence": "The frozen Lean filter implements the literal count, and the shift by twenty-three matches the source threshold. All twenty signed lag pairs match the original FORMULA line.",
+          "definitions": "The array is a finite function from five rows and n columns to three colors. Bounds for adjacent cuts and the row-major color-order predicate match the archive.",
+          "hypotheses": "Use consecutive columns and in-range row distance at most one, require exactly one equal-endpoint bond, and name used colors by row-major first occurrence.",
+          "reviewer": "site-review-dx2N3L_G_90SLJaE3kw3zlA1HeB602cxnV0hpnNIXAA",
+          "scope": "The claim concerns five rows and one defect. It leaves minimal recurrence order, row-uniform recurrence, infinite-volume results and A229641 outside the registered scope.",
+          "source_statement": "OEIS A229538 sequence description, OFFSET and the FORMULA line labeled Empirical specify the count and recurrence for integer n greater than twenty-two."
+        },
+        "dependencies": "Target.lean needs only Mathlib for finite enumeration, ordering and integer arithmetic. A separate citation proof imports the fixed TrureTuring module and uses its result.",
+        "domains": "Widths in the source count are positive integers. Lean represents rows, columns and colors with Fin and realizes the recurrence in the integers.",
+        "evidence": {
+          "audit_sha256": "369c96dc3d4abf702a4f44b35894996defe3ac9cfb3c20e5bc0ee6389cc6a730",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9caa3bd476310d393800e59e7a470b63e4ed22584d3407e3b8ce62d8da94eefa"
+        },
+        "nonvacuity": "Width twenty-three is the first width in the conclusion, and the first width-four example in OEIS witnesses an array satisfying the counting predicates.",
+        "preparer": "site-publication-98d2e3817009fe0260e9983557ad265065b18c8c",
+        "reviewer": "site-review-dx2N3L_G_90SLJaE3kw3zlA1HeB602cxnV0hpnNIXAA",
+        "source_sha256": "537c575506b6814a501dd35513b95023aebdee11d8e53dfcbbd01960be0f7fff",
+        "target_digest": "b6ef0492ac643c6c1144256de88e53889404d5ce9e321bf416dd4e6d53b59ed7"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "98d2e3817009fe0260e9983557ad265065b18c8c",
         "sha256": "537c575506b6814a501dd35513b95023aebdee11d8e53dfcbbd01960be0f7fff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b6ef0492ac643c6c1144256de88e53889404d5ce9e321bf416dd4e6d53b59ed7"
     }
   }
