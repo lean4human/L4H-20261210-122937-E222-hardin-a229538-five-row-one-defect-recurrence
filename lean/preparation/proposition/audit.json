@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source starts at width one, while the Lean helper also has an empty width-zero input outside the recurrence.",
+      "clause": "array-domain",
+      "conclusion": "The count is a natural cardinality of the finite filtered function space, with no extra quotient multiplier.",
+      "definitions": "Fin 5 indexes five rows, Fin n indexes n columns, and Fin 3 supplies the three labels 0, 1 and 2.",
+      "dependencies": "Finite function spaces, Finset.univ and filtering provide the enumeration without any assumption on positive counts.",
+      "hypotheses": "The domain fixes the shape and palette before the defect and row-major filters are applied.",
+      "nonvacuity": "Finite arrays exist for every positive width and the width-four first example in OEIS survives the full filter.",
+      "quantifiers": "The source introduces a separate finite array count for each integer width at least one.",
+      "scope_and_credit": "Hardin specifies the five-row three-label count in A229538. The formulation keeps this fixed height.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the upper and lower boundaries only the in-range diagonals exist. At width one there is no adjacent cut.",
+      "clause": "bond-geometry",
+      "conclusion": "There are five horizontal and four bonds in each diagonal direction at a cut, and each is counted once.",
+      "definitions": "The column equality orients each physical edge left to right and the two natural inequalities encode absolute row difference at most one.",
+      "dependencies": "The edge set specializes the adjacency predicate to columns zero and one and is reused at each consecutive column cut.",
+      "hypotheses": "Both endpoints remain in Fin 5 × Fin n, so no vertical bonds, periodic bonds or out-of-range neighbors enter.",
+      "nonvacuity": "Two adjacent columns already supply thirteen candidate bonds, including the top-row horizontal bond.",
+      "quantifiers": "For each adjacent column cut, the rule ranges over all ordered row pairs whose indices differ by at most one.",
+      "scope_and_credit": "The geometry is Hardin’s horizontal, diagonal and antidiagonal rule as clarified by the source archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one contributes zero arrays since every coloring has zero inter-column bonds and misses the exact budget.",
+      "clause": "one-monochromatic-bond",
+      "conclusion": "The predicate admits an array with one monochromatic bond and excludes any with zero or at least two.",
+      "definitions": "The bond filter compares endpoint colors and the recursive sweep sums the number of equal pairs across adjacent columns.",
+      "dependencies": "The exact budget uses natural cardinalities from filtered edges and List.ofFn enumerates the actual columns.",
+      "hypotheses": "The within-column bond set is empty and the number of cross-column equal-endpoint edges must be exactly one.",
+      "nonvacuity": "The first width-four example in OEIS has a single monochromatic bond, joining the third and fourth cells of its top row.",
+      "quantifiers": "Each enumerated array is filtered by the total across all its cuts, with one required over the entire array.",
+      "scope_and_credit": "The one-defect budget is part of Hardin’s A229538. The two-defect A229641 is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has label zero for a nonempty array. There is no requirement to encounter a label above those used.",
+      "clause": "canonical-row-major-colors",
+      "conclusion": "The rule makes the distinct labels encountered form an initial segment 0, 1, 2 appearing in that order.",
+      "definitions": "The order lifted by finProdFinEquiv is the original row-major rank row times width plus column, independent of the defect sweep.",
+      "dependencies": "LinearOrder.lift and finProdFinEquiv supply the cell order. The condition ranges over finite cells and finite colors.",
+      "hypotheses": "Only the order of first occurrences is constrained. The allowed palette has three labels and full use is optional.",
+      "nonvacuity": "The first OEIS width-four example first uses the colors 0, 1 and 2 in sequence and has exactly one defect.",
+      "quantifiers": "At each cell every numerical color smaller than its label must occur at some strictly earlier cell.",
+      "scope_and_credit": "The row-major convention is in Hardin’s sequence description. The archive distinguishes it from sweeping columns to count bonds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width twenty-three the smallest count is at width three. All inputs are in the source domain.",
+      "clause": "integer-equality",
+      "conclusion": "The equality compares the integer image of the count at the new width with the signed sum of earlier counts.",
+      "definitions": "Each occurrence of hardin229538Count in the equation has a cast to the integers before arithmetic.",
+      "dependencies": "Standard Lean integer casts and integer arithmetic express this equality without extra algebraic hypotheses.",
+      "hypotheses": "The signed recurrence is interpreted in the integers, allowing negative coefficients and no truncated subtraction.",
+      "nonvacuity": "The displayed expression includes genuinely negative terms, including the coefficient minus 1296 at the final lag.",
+      "quantifiers": "For every width in the recurrence range, all participating natural counts are taken into the same integer domain.",
+      "scope_and_credit": "The signed coefficients come from Hardin’s empirical formula. The integer casts express their ordinary meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case t equal to zero gives width twenty-three with right-hand widths twenty-two through three. Width twenty-two itself is not asserted.",
+      "clause": "universal-order-twenty-recurrence",
+      "conclusion": "The equality has the same twenty signed coefficients at the same ordered lags as the FORMULA line. It is asserted for the full range.",
+      "definitions": "Every indexed term is the same canonical five-row one-defect count cast to an integer, with lags one through twenty.",
+      "dependencies": "Finite counts and integer arithmetic define the target. The separate proof uses TrureTuring’s fixed result with the same count and shift.",
+      "hypotheses": "There is no further assumption on t or the counts. The threshold is exactly the OEIS condition n greater than twenty-two.",
+      "nonvacuity": "The universal domain includes width twenty-three and all larger widths, and does not depend on any assumed recurrence hypotheses.",
+      "quantifiers": "Every integer width at least twenty-three is uniquely t plus twenty-three for one natural number t.",
+      "scope_and_credit": "Hardin’s OEIS line is empirical and undated as a formula. The complete positive theorem is credited to TrureTuring at its fixed commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9caa3bd476310d393800e59e7a470b63e4ed22584d3407e3b8ce62d8da94eefa",
+  "repository": "lean4human/L4H-20261210-122937-E222-hardin-a229538-five-row-one-defect-recurrence",
+  "reviewer_operation": "site-review-dx2N3L_G_90SLJaE3kw3zlA1HeB602cxnV0hpnNIXAA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All mathematical parts of the registered question are accounted for by the exact array domain, adjacent-column bond geometry, exact one-defect filter, row-major color ordering, integer arithmetic, and universal recurrence clauses. The source threshold n greater than twenty-two and all twenty signed lag pairs agree with the frozen text and Lean. Hardin is credited for the empirical entry and TrureTuring for the pinned proof of the whole registered assertion.",
+  "source_digest": "537c575506b6814a501dd35513b95023aebdee11d8e53dfcbbd01960be0f7fff",
+  "target_id": "proposition"
+}

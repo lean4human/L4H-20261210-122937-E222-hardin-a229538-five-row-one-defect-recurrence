@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $5\\times n$ arrays with entries in $\\{0,1,2\\}$ that satisfy the following conditions.",
+      "id": "array-domain",
+      "lean_fragment": "Finset.univ.filter fun A : Fin 5 × Fin n → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two cells form a bond when their columns are consecutive and their row indices differ by at most one.",
+      "id": "bond-geometry",
+      "lean_fragment": "q.2.val = p.2.val + 1 ∧ p.1.val ≤ q.1.val + 1 ∧ q.1.val ≤ p.1.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly one bond has equal entries at its two cells.",
+      "id": "one-monochromatic-bond",
+      "lean_fragment": "hardin229538Defects ∅ hardin229538Edges (List.ofFn fun j i => A (i, j)) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When the array is read row by row from top to bottom and from left to right within each row, the distinct colors appear for the first time in the order $0,1,2$, stopping after the last color used.",
+      "id": "canonical-row-major-colors",
+      "lean_fragment": "∀ i b, b < A i → ∃ j, j < i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an equality over $\\mathbb{Z}$.",
+      "id": "integer-equality",
+      "lean_fragment": "    (hardin229538Count (n + 23) : ℤ) = 12 * (hardin229538Count (n + 22) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Hardin’s empirical recurrence hold for every integer $n\\ge 23$?\n\n$$\n\\begin{aligned}\na(n)={}&12a(n-1)+26a(n-2)-566a(n-3)\\\\\n&-123a(n-4)+8804a(n-5)-4121a(n-6)\\\\\n&-59620a(n-7)+55115a(n-8)+183692a(n-9)\\\\\n&-256127a(n-10)-211910a(n-11)+498819a(n-12)\\\\\n&-48036a(n-13)-371692a(n-14)+214008a(n-15)\\\\\n&+43848a(n-16)-64656a(n-17)+8640a(n-18)\\\\\n&+5184a(n-19)-1296a(n-20).\n\\end{aligned}\n$$",
+      "id": "universal-order-twenty-recurrence",
+      "lean_fragment": "  ∀ n : ℕ,\n    (hardin229538Count (n + 23) : ℤ) = 12 * (hardin229538Count (n + 22) : ℤ) + 26 * (hardin229538Count (n + 21) : ℤ) - 566 * (hardin229538Count (n + 20) : ℤ) -\n      123 * (hardin229538Count (n + 19) : ℤ) + 8804 * (hardin229538Count (n + 18) : ℤ) - 4121 * (hardin229538Count (n + 17) : ℤ) -\n      59620 * (hardin229538Count (n + 16) : ℤ) + 55115 * (hardin229538Count (n + 15) : ℤ) + 183692 * (hardin229538Count (n + 14) : ℤ) -\n      256127 * (hardin229538Count (n + 13) : ℤ) - 211910 * (hardin229538Count (n + 12) : ℤ) + 498819 * (hardin229538Count (n + 11) : ℤ) -\n      48036 * (hardin229538Count (n + 10) : ℤ) - 371692 * (hardin229538Count (n + 9) : ℤ) + 214008 * (hardin229538Count (n + 8) : ℤ) +\n      43848 * (hardin229538Count (n + 7) : ℤ) - 64656 * (hardin229538Count (n + 6) : ℤ) + 8640 * (hardin229538Count (n + 5) : ℤ) +\n      5184 * (hardin229538Count (n + 4) : ℤ) - 1296 * (hardin229538Count (n + 3) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-98d2e3817009fe0260e9983557ad265065b18c8c",
+  "reading": {
+    "en": {
+      "contribution": "This registration states the literal canonical array count and the twenty signed coefficients over the integers for every width at least twenty-three.",
+      "credit": "R. H. Hardin recorded the empirical formula in OEIS A229538. The TrureTuring team supplied the formal proof of the full stated range at the pinned revision.",
+      "motivation": "Starting with the counts at widths three through twenty-two, the recurrence determines the counts at all later widths for this fixed strip.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $5\\times n$ arrays with entries in $\\{0,1,2\\}$ that satisfy the following conditions. Two cells form a bond when their columns are consecutive and their row indices differ by at most one. Exactly one bond has equal entries at its two cells. When the array is read row by row from top to bottom and from left to right within each row, the distinct colors appear for the first time in the order $0,1,2$, stopping after the last color used.\n\nDoes Hardin’s empirical recurrence hold for every integer $n\\ge 23$?\n\n$$\n\\begin{aligned}\na(n)={}&12a(n-1)+26a(n-2)-566a(n-3)\\\\\n&-123a(n-4)+8804a(n-5)-4121a(n-6)\\\\\n&-59620a(n-7)+55115a(n-8)+183692a(n-9)\\\\\n&-256127a(n-10)-211910a(n-11)+498819a(n-12)\\\\\n&-48036a(n-13)-371692a(n-14)+214008a(n-15)\\\\\n&+43848a(n-16)-64656a(n-17)+8640a(n-18)\\\\\n&+5184a(n-19)-1296a(n-20).\n\\end{aligned}\n$$",
+      "title": "Hardin’s recurrence for five-row one-defect colorings (OEIS A229538)"
+    },
+    "zh": {
+      "contribution": "本登记固定单缺陷数组的行优先规范计数，并在整数中陈述宽度至少二十三的二十项递推。",
+      "credit": "R. H. Hardin 在 OEIS A229538 给出经验公式。TrureTuring 团队在固定提交中给出了覆盖整个规定宽度范围的形式化证明。",
+      "motivation": "给定宽度三至二十二的二十项计数，这条递推即可确定该五行条带在所有更大宽度的计数。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足下列条件的 $5\\times n$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。两格所在列相邻且行号之差的绝对值至多为一时，称这两格组成一条边。恰有一条边的两端取同一颜色。按从上到下逐行、每行从左到右的顺序读取时，实际使用的颜色按 $0,1,2$ 的顺序首次出现，可以只用这列颜色的一个初始段。\n\nHardin 给出的经验递推是否对每个整数 $n\\ge 23$ 都成立？\n\n$$\n\\begin{aligned}\na(n)={}&12a(n-1)+26a(n-2)-566a(n-3)\\\\\n&-123a(n-4)+8804a(n-5)-4121a(n-6)\\\\\n&-59620a(n-7)+55115a(n-8)+183692a(n-9)\\\\\n&-256127a(n-10)-211910a(n-11)+498819a(n-12)\\\\\n&-48036a(n-13)-371692a(n-14)+214008a(n-15)\\\\\n&+43848a(n-16)-64656a(n-17)+8640a(n-18)\\\\\n&+5184a(n-19)-1296a(n-20).\n\\end{aligned}\n$$",
+      "title": "Hardin 五行单缺陷三着色递推（OEIS A229538）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122937-E222-hardin-a229538-five-row-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "There are no bonds at width one. At width twenty-three the right side includes widths twenty-two down to three, all in the source count domain.",
+    "correspondence": {
+      "conclusion": "For each width t plus twenty-three with t natural, the integer count equals the twenty-term signed combination of counts at the preceding twenty widths.",
+      "correspondence": "The frozen Lean filter implements the literal count, and the shift by twenty-three matches the source threshold. All twenty signed lag pairs match the original FORMULA line.",
+      "definitions": "The array is a finite function from five rows and n columns to three colors. Bounds for adjacent cuts and the row-major color-order predicate match the archive.",
+      "hypotheses": "Use consecutive columns and in-range row distance at most one, require exactly one equal-endpoint bond, and name used colors by row-major first occurrence.",
+      "reviewer": "site-review-dx2N3L_G_90SLJaE3kw3zlA1HeB602cxnV0hpnNIXAA",
+      "scope": "The claim concerns five rows and one defect. It leaves minimal recurrence order, row-uniform recurrence, infinite-volume results and A229641 outside the registered scope.",
+      "source_statement": "OEIS A229538 sequence description, OFFSET and the FORMULA line labeled Empirical specify the count and recurrence for integer n greater than twenty-two."
+    },
+    "dependencies": "Target.lean needs only Mathlib for finite enumeration, ordering and integer arithmetic. A separate citation proof imports the fixed TrureTuring module and uses its result.",
+    "domains": "Widths in the source count are positive integers. Lean represents rows, columns and colors with Fin and realizes the recurrence in the integers.",
+    "nonvacuity": "Width twenty-three is the first width in the conclusion, and the first width-four example in OEIS witnesses an array satisfying the counting predicates.",
+    "preparer": "site-publication-98d2e3817009fe0260e9983557ad265065b18c8c",
+    "reviewer": "site-review-dx2N3L_G_90SLJaE3kw3zlA1HeB602cxnV0hpnNIXAA",
+    "source_sha256": "537c575506b6814a501dd35513b95023aebdee11d8e53dfcbbd01960be0f7fff",
+    "target_digest": "b6ef0492ac643c6c1144256de88e53889404d5ce9e321bf416dd4e6d53b59ed7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229538, FORMULA, the line beginning “Empirical: a(n) = 12*a(n-1)” and ending “for n > 22.” The sequence description and OFFSET give the counting rule and starting index.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin’s OEIS entry gives the empirical recurrence. The TrureTuring team proved it for the stated array count at every width at least 23 in D5.S3.StatisticalMechanics.Potts.CrossedStripDefectsWide.P5a.HardinA229538Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "98d2e3817009fe0260e9983557ad265065b18c8c",
+    "sha256": "537c575506b6814a501dd35513b95023aebdee11d8e53dfcbbd01960be0f7fff"
+  },
+  "source_digest": "537c575506b6814a501dd35513b95023aebdee11d8e53dfcbbd01960be0f7fff",
+  "sources": {
+    "README.md": {
+      "sha256": "537c575506b6814a501dd35513b95023aebdee11d8e53dfcbbd01960be0f7fff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A bond is oriented from the left column to the right column. -/\ndef hardin229538Adjacent {n : ℕ} (p q : Fin 5 × Fin n) : Prop :=\n  q.2.val = p.2.val + 1 ∧ p.1.val ≤ q.1.val + 1 ∧ q.1.val ≤ p.1.val + 1\n\n/-- Row pairs for the bonds between two successive columns. -/\ndef hardin229538Edges : Finset (Fin 5 × Fin 5) :=\n  letI : DecidablePred (fun e : Fin 5 × Fin 5 =>\n      @hardin229538Adjacent 2 (e.1, 0) (e.2, 1)) :=\n    fun _ => by unfold hardin229538Adjacent; infer_instance\n  Finset.univ.filter fun e => @hardin229538Adjacent 2 (e.1, 0) (e.2, 1)\n\ndef hardin229538BondDefects {q k : ℕ}\n    (E : Finset (Fin k × Fin k)) (r t : Fin k → Fin q) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef hardin229538TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      hardin229538BondDefects V r t + hardin229538BondDefects H t t +\n        hardin229538TailDefects H V t ts\n\ndef hardin229538Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs => hardin229538BondDefects H r r + hardin229538TailDefects H V r rs\n\n/-- Every smaller colour must already have appeared. -/\ndef hardin229538Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n/-- Sweep columns to count bonds and use row-major order to name colours. -/\ndef hardin229538Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 5 × Fin n → Fin 3 =>\n      @hardin229538Canonical (Fin 5 × Fin n)\n        (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229538Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 5 × Fin n → Fin 3 =>\n    hardin229538Defects ∅ hardin229538Edges (List.ofFn fun j i => A (i, j)) = 1 ∧\n    (@hardin229538Canonical (Fin 5 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- Hardin's recurrence at widths of at least 23. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardin229538Count (n + 23) : ℤ) = 12 * (hardin229538Count (n + 22) : ℤ) + 26 * (hardin229538Count (n + 21) : ℤ) - 566 * (hardin229538Count (n + 20) : ℤ) -\n      123 * (hardin229538Count (n + 19) : ℤ) + 8804 * (hardin229538Count (n + 18) : ℤ) - 4121 * (hardin229538Count (n + 17) : ℤ) -\n      59620 * (hardin229538Count (n + 16) : ℤ) + 55115 * (hardin229538Count (n + 15) : ℤ) + 183692 * (hardin229538Count (n + 14) : ℤ) -\n      256127 * (hardin229538Count (n + 13) : ℤ) - 211910 * (hardin229538Count (n + 12) : ℤ) + 498819 * (hardin229538Count (n + 11) : ℤ) -\n      48036 * (hardin229538Count (n + 10) : ℤ) - 371692 * (hardin229538Count (n + 9) : ℤ) + 214008 * (hardin229538Count (n + 8) : ℤ) +\n      43848 * (hardin229538Count (n + 7) : ℤ) - 64656 * (hardin229538Count (n + 6) : ℤ) + 8640 * (hardin229538Count (n + 5) : ℤ) +\n      5184 * (hardin229538Count (n + 4) : ℤ) - 1296 * (hardin229538Count (n + 3) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "b6ef0492ac643c6c1144256de88e53889404d5ce9e321bf416dd4e6d53b59ed7"
+  },
+  "target_id": "proposition"
+}
